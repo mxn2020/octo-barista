@@ -1,0 +1,10 @@
+{
+  "title": "Octo Barista",
+  "hint": "Match size + topping (1-4)",
+  "spill": "Spill!",
+  "over": "Cafe closed",
+  "again": "Restart",
+  "score": "Served",
+  "best": "Best",
+  "retry": "R or Enter"
+}

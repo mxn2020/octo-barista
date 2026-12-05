@@ -1,0 +1,6 @@
+[
+  { "key": 1, "size": "Small", "topping": "Foam", "color": "#f2c14e", "ink": "#241812" },
+  { "key": 2, "size": "Medium", "topping": "Syrup", "color": "#ee6c4d", "ink": "#241812" },
+  { "key": 3, "size": "Large", "topping": "Whip", "color": "#7ec8e3", "ink": "#241812" },
+  { "key": 4, "size": "Small", "topping": "Cocoa", "color": "#8d6e63", "ink": "#fff8ee" }
+]

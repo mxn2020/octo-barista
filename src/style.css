@@ -1,0 +1,39 @@
+:root {
+  --brand-primary: #003eb5;
+  --brand-on-primary: #ffffff;
+  --brand-accent: #3fbf86;
+  --brand-on-accent: #121a2b;
+  --brand-bg: #f4f8fe;
+  --brand-surface: #ffffff;
+  --brand-text: #121a2b;
+  --brand-muted: #636975;
+  --brand-border: #dde1ea;
+  --brand-success: #15803d;
+  --brand-warning: #73630a;
+  --brand-danger: #b61537;
+  --brand-font-body: Inter, "Helvetica Neue", Arial, sans-serif;
+  color: var(--brand-text);
+  font-family: var(--brand-font-body);
+  background: var(--brand-bg);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  background: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: var(--brand-font-body);
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+}
+
+#game canvas {
+  display: block;
+}

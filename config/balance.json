@@ -1,0 +1,10 @@
+{
+  "lives": 3,
+  "maxOrders": 3,
+  "startTtl": 10,
+  "minTtl": 4,
+  "ttlShrink": 0.08,
+  "spawnStart": 2.5,
+  "spawnMin": 1.1,
+  "spawnShrink": 0.03
+}
