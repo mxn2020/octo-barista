@@ -6,14 +6,21 @@ const SPILL_TIME = 0.6;
 const LOCK_TIME = 0.16;
 
 export function createRun(best: number): RunState {
-  const state = fresh(best);
+  return fresh(best);
+}
+
+export function begin(state: RunState): void {
+  if (state.phase !== "ready") {
+    return;
+  }
+  state.phase = "play";
   spawn(state);
-  return state;
 }
 
 export function resetRun(state: RunState): void {
   const next = createRun(state.best);
   Object.assign(state, next);
+  begin(state);
 }
 
 export function tick(state: RunState, dt: number): Cue[] {
@@ -22,6 +29,7 @@ export function tick(state: RunState, dt: number): Cue[] {
     return [];
   }
   const cues: Cue[] = [];
+  state.playTime += dt;
   state.spawnIn -= dt;
   if (state.spawnIn <= 0) {
     spawn(state);
@@ -54,7 +62,8 @@ export function pour(state: RunState, drinkId: number): Cue | null {
 
 function fresh(best: number): RunState {
   return {
-    phase: "play",
+    phase: "ready",
+    playTime: 0,
     score: 0,
     lives: balance.lives,
     best,
@@ -76,7 +85,7 @@ function spawn(state: RunState): void {
   if (!drink) {
     return;
   }
-  const ttl = ttlFor(state.score);
+  const ttl = state.score < balance.firstCount ? balance.firstTtl : ttlFor(state.score);
   state.orders.push({
     id: state.nextId,
     drinkId: drink.key,

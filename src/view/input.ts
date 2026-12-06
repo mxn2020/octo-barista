@@ -1,4 +1,4 @@
-import { pour, resetRun } from "../game/orders";
+import { begin, pour, resetRun } from "../game/orders";
 import type { Cue, RunState } from "../game/types";
 import type { CafeNodes } from "./build";
 
@@ -19,6 +19,13 @@ export function bindPointers(
       }
     });
   }
+  nodes.start.zone.on("pointerdown", () => {
+    const run = getRun();
+    if (run.phase === "ready") {
+      begin(run);
+      onCue("start");
+    }
+  });
   nodes.againZone.on("pointerdown", () => {
     const run = getRun();
     if (run.phase !== "over") {

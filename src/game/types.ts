@@ -17,6 +17,10 @@ export interface BalanceDef {
   spawnStart: number;
   spawnMin: number;
   spawnShrink: number;
+  firstTtl: number;
+  firstCount: number;
+  stars: number[];
+  hintMs: number;
 }
 
 export interface TextDef {
@@ -28,6 +32,12 @@ export interface TextDef {
   score: string;
   best: string;
   retry: string;
+  startTitle: string;
+  step1: string;
+  step2: string;
+  step3: string;
+  start: string;
+  sound: string;
 }
 
 export interface Order {
@@ -37,12 +47,13 @@ export interface Order {
   maxTtl: number;
 }
 
-export type Phase = "play" | "over";
+export type Phase = "ready" | "play" | "over";
 
-export type Cue = "ok" | "spill" | "over";
+export type Cue = "ok" | "spill" | "over" | "start";
 
 export interface RunState {
   phase: Phase;
+  playTime: number;
   score: number;
   lives: number;
   best: number;

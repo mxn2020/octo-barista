@@ -1,10 +1,16 @@
 {
   "title": "Octo Barista",
-  "hint": "Match size + topping (1-4)",
+  "hint": "Match the ticket number to a button (keys 1-4)",
   "spill": "Spill!",
   "over": "Cafe closed",
   "again": "Restart",
   "score": "Served",
   "best": "Best",
-  "retry": "R or Enter"
+  "retry": "Enter to play again",
+  "startTitle": "Octo Barista",
+  "step1": "Orders appear as tickets. Each ticket has a number and a colour.",
+  "step2": "Tap the button with the same number (or press 1-4) before the timer runs out.",
+  "step3": "Late or wrong orders spill a heart. Three spills close the cafe.",
+  "start": "Open the cafe",
+  "sound": "Sound"
 }
