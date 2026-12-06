@@ -1,6 +1,22 @@
-export type Tone = "ok" | "spill" | "over";
+export type Tone = "ok" | "spill" | "over" | "start";
 
 let ctx: AudioContext | null = null;
+let muted = localStorage.getItem("octo-barista-mute") === "1";
+
+export function isMuted(): boolean {
+  return muted;
+}
+
+export function toggleMute(): void {
+  muted = !muted;
+  localStorage.setItem("octo-barista-mute", muted ? "1" : "0");
+}
+
+export function suspendAudio(): void {
+  if (ctx && ctx.state === "running") {
+    void ctx.suspend();
+  }
+}
 
 export function unlockAudio(): void {
   const once = (): void => {
@@ -14,7 +30,7 @@ export function unlockAudio(): void {
 
 export function blip(kind: Tone): void {
   const audio = warmup();
-  if (!audio) {
+  if (muted || !audio) {
     return;
   }
   const osc = audio.createOscillator();
@@ -31,7 +47,7 @@ export function blip(kind: Tone): void {
 }
 
 function tune(osc: OscillatorNode, kind: Tone, now: number): void {
-  if (kind === "ok") {
+  if (kind === "ok" || kind === "start") {
     osc.frequency.setValueAtTime(520, now);
     osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
     return;

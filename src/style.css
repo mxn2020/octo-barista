@@ -24,7 +24,7 @@ html, body {
   height: 100%;
   overflow: hidden;
   touch-action: none;
-  background: var(--brand-bg);
+  background: radial-gradient(ellipse at center, #3c261e 0%, #2a1a16 60%, #1c110d 100%);
   color: var(--brand-text);
   font-family: var(--brand-font-body);
 }

@@ -6,5 +6,13 @@
   "ttlShrink": 0.08,
   "spawnStart": 2.5,
   "spawnMin": 1.1,
-  "spawnShrink": 0.03
+  "spawnShrink": 0.03,
+  "firstTtl": 15,
+  "firstCount": 2,
+  "stars": [
+    12,
+    28,
+    48
+  ],
+  "hintMs": 5000
 }

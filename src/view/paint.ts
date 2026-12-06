@@ -1,4 +1,6 @@
+import { isMuted } from "../audio/tones";
 import { balance, drinkByKey, texts } from "../game/config";
+import { starsFor } from "../game/stars";
 import type { Order, RunState } from "../game/types";
 import type { CafeNodes, TicketNode } from "./build";
 import { drawWorld } from "./draw";
@@ -13,6 +15,21 @@ export function paintCafe(nodes: CafeNodes, state: RunState, time: number): void
   paintArms(nodes, state);
   paintSpill(nodes, state);
   paintOver(nodes, state);
+  paintStart(nodes, state);
+  nodes.hint.setVisible(state.phase === "play" && state.playTime * 1000 < balance.hintMs);
+  nodes.mute.setText(isMuted() ? "\u{1F507}" : "\u{1F50A}");
+}
+
+function paintStart(nodes: CafeNodes, state: RunState): void {
+  const show = state.phase === "ready";
+  nodes.start.box.setVisible(show);
+  const live = nodes.start.zone.input !== null && nodes.start.zone.input.enabled;
+  if (show && !live) {
+    nodes.start.zone.setInteractive({ useHandCursor: true });
+  }
+  if (!show && live) {
+    nodes.start.zone.disableInteractive();
+  }
 }
 
 function paintTickets(nodes: CafeNodes, state: RunState): void {
@@ -34,6 +51,7 @@ function hideTicket(ticket: TicketNode): void {
   ticket.size.setVisible(false);
   ticket.topping.setVisible(false);
   ticket.time.setVisible(false);
+  ticket.badge.setVisible(false);
 }
 
 function showTicket(ticket: TicketNode, order: Order, x: number): void {
@@ -42,6 +60,11 @@ function showTicket(ticket: TicketNode, order: Order, x: number): void {
   ticket.size.setVisible(true);
   ticket.topping.setVisible(true);
   ticket.time.setVisible(true);
+  ticket.badge.setVisible(true);
+  ticket.badge.setText(`#${order.drinkId}`);
+  ticket.badge.setColor(drink ? drink.color : "#000000");
+  ticket.badge.setStroke("#241812", 4);
+  ticket.badge.setPosition(x + 8, TICKET_Y + 58);
   ticket.size.setPosition(x + 40, TICKET_Y + 18);
   ticket.topping.setPosition(x + 40, TICKET_Y + 42);
   ticket.time.setPosition(x + 40, TICKET_Y + 68);
@@ -71,8 +94,9 @@ function paintOver(nodes: CafeNodes, state: RunState): void {
   const show = state.phase === "over";
   nodes.overlay.setVisible(show);
   if (show) {
-    const lines = `${texts.score} ${state.score}\n${texts.best} ${state.best}\n${texts.retry}`;
-    nodes.overBody.setText(lines);
+    const stars = starsFor(state.score);
+    nodes.stars.setText("\u2605".repeat(stars) + "\u2606".repeat(balance.stars.length - stars));
+    nodes.overBody.setText(`${texts.score} ${state.score}  \u00b7  ${texts.best} ${state.best}\n${texts.retry}`);
   }
   const live = nodes.againZone.input !== null;
   if (show && !live) {

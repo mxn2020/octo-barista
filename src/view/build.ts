@@ -2,11 +2,13 @@ import Phaser from "phaser";
 import { balance, drinks, texts } from "../game/config";
 import { ARM_RECTS, centerOf, FONT, GAME_H, GAME_W, TICKET_X, TICKET_Y } from "./layout";
 import { token, tokenColor } from "./tokens";
+import { buildStart, type StartCard } from "./startCard";
 
 export interface TicketNode {
   size: Phaser.GameObjects.Text;
   topping: Phaser.GameObjects.Text;
   time: Phaser.GameObjects.Text;
+  badge: Phaser.GameObjects.Text;
 }
 
 export interface ArmNode {
@@ -26,14 +28,20 @@ export interface CafeNodes {
   overlay: Phaser.GameObjects.Container;
   overBody: Phaser.GameObjects.Text;
   againZone: Phaser.GameObjects.Zone;
+  start: StartCard;
+  hint: Phaser.GameObjects.Text;
+  mute: Phaser.GameObjects.Text;
+  muteZone: Phaser.GameObjects.Zone;
+  stars: Phaser.GameObjects.Text;
 }
 
 export function buildCafe(scene: Phaser.Scene): CafeNodes {
   const gfx = scene.add.graphics();
   gfx.setDepth(0);
-  const ink = token("--brand-text", "#121a2b");
-  const muted = token("--brand-muted", "#636975");
-  const danger = token("--brand-danger", "#b61537");
+  const ink = "#fff3df";
+  const muted = "#e6c9b0";
+  const danger = "#ff7a8c";
+  const cardInk = token("--brand-text", "#121a2b");
   const onPrimary = token("--brand-on-primary", "#ffffff");
   addText(scene, 16, 10, 24, ink, texts.title);
   const score = addText(scene, 16, 42, 18, ink, "");
@@ -41,8 +49,13 @@ export function buildCafe(scene: Phaser.Scene): CafeNodes {
   lives.setOrigin(1, 0);
   const best = addText(scene, GAME_W - 16, 72, 16, muted, "");
   best.setOrigin(1, 0);
-  addText(scene, 16, 72, 14, muted, texts.hint);
-  const tickets = buildTickets(scene, ink);
+  const hint = addText(scene, 16, 72, 14, muted, texts.hint);
+  const tickets = buildTickets(scene, cardInk);
+  const mute = addText(scene, GAME_W - 14, 8, 22, ink, "");
+  mute.setOrigin(1, 0);
+  const muteZone = scene.add.zone(GAME_W - 28, 22, 52, 44);
+  muteZone.setDepth(9);
+  muteZone.setInteractive({ useHandCursor: true });
   const arms = buildArms(scene);
   const spill = addText(scene, GAME_W / 2, 470, 40, danger, texts.spill);
   spill.setOrigin(0.5);
@@ -50,9 +63,14 @@ export function buildCafe(scene: Phaser.Scene): CafeNodes {
   spill.setVisible(false);
   const overlay = scene.add.container(0, 0);
   overlay.setDepth(5);
-  const overBody = buildOverlay(scene, overlay, onPrimary, ink);
+  const overBody = buildOverlay(scene, overlay, onPrimary, cardInk);
   const againZone = scene.add.zone(GAME_W / 2, 470, 240, 68);
   againZone.setDepth(6);
+  const start = buildStart(scene);
+  const stars = addText(scene, GAME_W / 2, 336, 30, "#e7a900", "");
+  stars.setOrigin(0.5);
+  stars.setDepth(6);
+  overlay.add(stars);
   return {
     gfx,
     score,
@@ -64,6 +82,11 @@ export function buildCafe(scene: Phaser.Scene): CafeNodes {
     overlay,
     overBody,
     againZone,
+    start,
+    hint,
+    mute,
+    muteZone,
+    stars,
   };
 }
 
@@ -77,7 +100,9 @@ function buildTickets(scene: Phaser.Scene, ink: string): TicketNode[] {
     size.setVisible(false);
     topping.setVisible(false);
     time.setVisible(false);
-    tickets.push({ size, topping, time });
+    const badge = addText(scene, x + 76, TICKET_Y + 10, 20, ink, "");
+    badge.setVisible(false);
+    tickets.push({ size, topping, time, badge });
   }
   return tickets;
 }
@@ -119,7 +144,7 @@ function buildOverlay(
   card.setStrokeStyle(4, border);
   const overTitle = addText(scene, GAME_W / 2, 292, 28, ink, texts.over);
   overTitle.setOrigin(0.5);
-  const overBody = addText(scene, GAME_W / 2, 368, 20, ink, "");
+  const overBody = addText(scene, GAME_W / 2, 388, 20, ink, "");
   overBody.setOrigin(0.5);
   const againBg = scene.add.rectangle(GAME_W / 2, 470, 240, 68, primary, 1);
   const again = addText(scene, GAME_W / 2, 470, 22, onPrimary, texts.again);
